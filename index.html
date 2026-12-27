@@ -120,7 +120,9 @@
   .haken:disabled { opacity: .35; }
   .weg { color: var(--aktion); font-size: 15px; font-weight: 600; width: auto; padding: 0 14px; }
 
-  footer { margin-top: 36px; color: var(--leise); font-size: 15px; max-width: 74ch; }
+  .wege { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .wege span { margin-right: 4px; }
+  footer { margin-top: 24px; color: var(--leise); font-size: 15px; max-width: 74ch; }
 </style>
 </head>
 <body>
@@ -148,11 +150,17 @@
   <section id="s-aktuell" hidden><h2>Aktuell <span class="zahl"></span></h2><ul class="liste"></ul></section>
   <section id="s-weg" hidden><h2>Ausgeblendet <span class="zahl"></span></h2><ul class="liste"></ul></section>
 
+  <div class="wege" id="wege" role="group" aria-labelledby="wege-titel" hidden>
+    <span id="wege-titel">Links öffnen über</span>
+    <button class="knopf" type="button" data-weg="safari">Safari</button>
+    <button class="knopf" type="button" data-weg="direkt">App Store direkt</button>
+  </div>
+
   <footer>
     Antippen öffnet die App-Store-Seite der App. Versionen und Symbole kommen direkt von Apple.
     Die Haken bleiben nur auf diesem Gerät gespeichert.
   </footer>
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

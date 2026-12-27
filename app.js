@@ -30,8 +30,13 @@ const APPS = [
 ];
 
 const LAND = "de";
-const link = id => `https://apps.apple.com/${LAND}/app/id${id}`;
 const $ = s => document.querySelector(s);
+
+/* Vom Home-Bildschirm aus öffnet iPadOS normale Links in einem eingebetteten Fenster,
+   dort fehlt das Update-Popup. Deshalb geht der Link dann an Safari oder direkt an den App Store. */
+const alsApp = navigator.standalone === true;
+const WEGE = { safari: "x-safari-https://", direkt: "itms-appss://" };
+const link = id => `${alsApp ? WEGE[wegwahl] : "https://"}apps.apple.com/${LAND}/app/id${id}`;
 
 /* Speicher: haken = {id: abgehakte Version}, weg = [ids], stand = letzte Abfrage */
 const speicher = {
@@ -46,6 +51,8 @@ let haken = speicher.lies("haken", {});
 let weg = speicher.lies("weg", []);
 let daten = speicher.lies("daten", {});
 let zeit = speicher.lies("zeit", null);
+let wegwahl = speicher.lies("oeffnen", "safari");
+if (!WEGE[wegwahl]) wegwahl = "safari";
 let bearbeiten = false;
 
 /* Apples öffentliche Abfrage, als Skript geladen, weil sie so von jeder Seite aus erlaubt ist */
@@ -210,6 +217,17 @@ $("#bearbeiten").onclick = () => {
   $("#bearbeiten").textContent = bearbeiten ? "Fertig" : "Ausblenden";
   zeichnen();
 };
+/* Auswahl des Wegs, nur vom Home-Bildschirm aus sichtbar */
+$("#wege").hidden = !alsApp;
+for (const b of document.querySelectorAll("[data-weg]")) {
+  b.setAttribute("aria-pressed", String(b.dataset.weg === wegwahl));
+  b.onclick = () => {
+    wegwahl = b.dataset.weg;
+    speicher.schreib("oeffnen", wegwahl);
+    for (const x of document.querySelectorAll("[data-weg]")) x.setAttribute("aria-pressed", String(x === b));
+    zeichnen();
+  };
+}
 /* Beim Zurückkommen nach längerer Pause neu abfragen */
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && Date.now() - (zeit || 0) > 36e5) laden();

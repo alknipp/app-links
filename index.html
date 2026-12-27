@@ -120,6 +120,15 @@
   .haken:disabled { opacity: .35; }
   .weg { color: var(--aktion); font-size: 15px; font-weight: 600; width: auto; padding: 0 14px; }
 
+  .kurzliste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .kurz {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px;
+    border-radius: 12px; background: var(--aktion); color: var(--grund); font-weight: 600; text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .kurz::before { content: ""; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: currentColor; }
+  .kurz:active { opacity: .6; }
+
   .wege { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .wege span { margin-right: 4px; }
   footer { margin-top: 24px; color: var(--leise); font-size: 15px; max-width: 74ch; }
@@ -138,6 +147,8 @@
       <button class="knopf" id="bearbeiten" type="button" aria-pressed="false">Ausblenden</button>
     </div>
   </header>
+
+  <section id="s-kurz" hidden><h2>Kurzbefehle</h2><ul class="kurzliste"></ul></section>
 
   <p class="hinweis" id="start" hidden>
     Diese Seite kann nicht auslesen, welche Version auf dem iPad installiert ist.
@@ -161,6 +172,6 @@
     Die Haken bleiben nur auf diesem Gerät gespeichert.
   </footer>
 </div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

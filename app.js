@@ -29,6 +29,11 @@ const APPS = [
   [288429040,  "LinkedIn"],
 ];
 
+/* Kurzbefehle: genau der Name aus der App „Kurzbefehle“, Groß- und Kleinschreibung beachten. */
+const KURZBEFEHLE = [
+  "DND an",
+];
+
 const LAND = "de";
 const $ = s => document.querySelector(s);
 
@@ -217,6 +222,14 @@ $("#bearbeiten").onclick = () => {
   $("#bearbeiten").textContent = bearbeiten ? "Fertig" : "Ausblenden";
   zeichnen();
 };
+$("#s-kurz").hidden = !KURZBEFEHLE.length;
+$("#s-kurz ul").replaceChildren(...KURZBEFEHLE.map(name => {
+  const li = el("li"), a = el("a", "kurz", name);
+  a.href = "shortcuts://run-shortcut?name=" + encodeURIComponent(name);
+  li.append(a);
+  return li;
+}));
+
 /* Auswahl des Wegs, nur vom Home-Bildschirm aus sichtbar */
 $("#wege").hidden = !alsApp;
 for (const b of document.querySelectorAll("[data-weg]")) {

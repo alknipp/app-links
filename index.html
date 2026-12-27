@@ -127,6 +127,8 @@
     -webkit-tap-highlight-color: transparent;
   }
   .kurz::before { content: ""; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: currentColor; }
+  .kurz.app-start { background: var(--flaeche); color: var(--aktion); border: 1px solid var(--linie); padding: 0 20px; }
+  .kurz.app-start::before { content: none; }
   .kurz:active { opacity: .6; }
 
   .wege { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -148,7 +150,7 @@
     </div>
   </header>
 
-  <section id="s-kurz" hidden><h2>Kurzbefehle</h2><ul class="kurzliste"></ul></section>
+  <section id="s-kurz"><h2>Kurzbefehle</h2><ul class="kurzliste"></ul></section>
 
   <p class="hinweis" id="start" hidden>
     Diese Seite kann nicht auslesen, welche Version auf dem iPad installiert ist.
@@ -172,6 +174,6 @@
     Die Haken bleiben nur auf diesem Gerät gespeichert.
   </footer>
 </div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

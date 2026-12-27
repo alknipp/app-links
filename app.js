@@ -222,13 +222,15 @@ $("#bearbeiten").onclick = () => {
   $("#bearbeiten").textContent = bearbeiten ? "Fertig" : "Ausblenden";
   zeichnen();
 };
-$("#s-kurz").hidden = !KURZBEFEHLE.length;
-$("#s-kurz ul").replaceChildren(...KURZBEFEHLE.map(name => {
-  const li = el("li"), a = el("a", "kurz", name);
-  a.href = "shortcuts://run-shortcut?name=" + encodeURIComponent(name);
+function kurzlink(text, ziel, klasse) {
+  const li = el("li"), a = el("a", klasse, text);
+  a.href = ziel;
   li.append(a);
   return li;
-}));
+}
+$("#s-kurz ul").replaceChildren(
+  ...KURZBEFEHLE.map(name => kurzlink(name, "shortcuts://run-shortcut?name=" + encodeURIComponent(name), "kurz")),
+  kurzlink("App öffnen", "shortcuts://", "kurz app-start"));
 
 /* Auswahl des Wegs, nur vom Home-Bildschirm aus sichtbar */
 $("#wege").hidden = !alsApp;

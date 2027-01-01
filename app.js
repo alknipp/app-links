@@ -10,7 +10,7 @@ const APPS = [
   [686449807,  "Telegram"],
   [310633997,  "WhatsApp"],
   [363590051,  "Netflix"],
-  [1057750338, "UniFi"],
+  [1099568401, "Home Assistant"],
   [1392492235, "UniFi Protect"],
   [414834813,  "Pocket Casts"],
   [544007664,  "YouTube"],
